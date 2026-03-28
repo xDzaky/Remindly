@@ -1,0 +1,75 @@
+---
+import { readFile } from "node:fs/promises";
+import "../styles/global.css";
+import CommandFilter from "../components/CommandFilter.jsx";
+import { cleanLegacyFragment, cleanLegacyHead } from "../lib/legacy-html.js";
+
+const legacyPath = new URL("../../index.html", import.meta.url);
+const legacyHtml = await readFile(legacyPath, "utf-8");
+
+const headMatch = legacyHtml.match(/<head>([\s\S]*?)<\/head>/i);
+const bodyMatch = legacyHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+
+if (!headMatch || !bodyMatch) {
+  throw new Error("Could not parse legacy index.html");
+}
+
+const commandsMarker = "<!-- Commands Documentation Section -->";
+const scriptMarker = "<!-- Command Filter Script -->";
+const footerMarker = "<!-- Footer / CTA -->";
+
+const bodyHtml = bodyMatch[1];
+const beforeCommands = cleanLegacyFragment(bodyHtml.split(commandsMarker)[0]);
+const footerAndAfter = bodyHtml.includes(footerMarker) ? `${footerMarker}${bodyHtml.split(footerMarker)[1] ?? ""}` : "";
+const afterCommands = cleanLegacyFragment(footerAndAfter.replace(scriptMarker, ""));
+const headHtml = cleanLegacyHead(headMatch[1]);
+
+const title = "Remindly | Discord Reminder Bot for Reminders, Polls, and Scheduling";
+const description =
+  "Remindly is a Discord reminder bot with scheduling, timezone support, recurring reminders, calendar view, and built-in polls for communities and teams.";
+const canonicalUrl = "https://remindly.gg/";
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="generator" content="Astro" />
+    <Fragment set:html={headHtml} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify([
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Remindly",
+          url: "https://remindly.gg",
+          logo: "https://remindly.gg/favicon.svg",
+          sameAs: ["https://discord.com/oauth2/authorize?client_id=1487403868831617024&permissions=414464723008&scope=bot%20applications.commands"]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Remindly",
+          url: "https://remindly.gg/",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: "https://remindly.gg/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ])}
+    />
+  </head>
+  <body class="text-neutral-50 antialiased selection:bg-indigo-500/30 selection:text-white">
+    <Fragment set:html={beforeCommands} />
+    <CommandFilter client:visible />
+    <Fragment set:html={afterCommands} />
+  </body>
+</html>

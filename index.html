@@ -1,0 +1,1000 @@
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remindly | Discord Reminder Bot for Reminders, Polls, and Scheduling</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Remindly is a Discord reminder bot with scheduling, timezone support, recurring reminders, calendar view, and built-in polls for communities and teams.">
+    <meta name="keywords" content="Discord bot, reminder, scheduling, automation, Discord scheduling bot, announcement bot, reminder bot">
+    <meta name="author" content="Remindly">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Remindly | Discord Reminder Bot">
+    <meta property="og:description" content="Schedule reminders, recurring messages, and polls for your Discord server with timezone-aware delivery.">
+    <meta property="og:image" content="https://remindly.gg/og-image.png">
+    <meta property="og:url" content="https://remindly.gg/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Remindly">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Remindly | Discord Reminder Bot">
+    <meta name="twitter:description" content="Schedule reminders, recurring messages, and polls for your Discord server">
+    <meta name="twitter:image" content="https://remindly.gg/og-image.png">
+    <meta name="twitter:creator" content="@Remindly">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #0a0a0a;
+        }
+        
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(rgba(255, 255, 255, 0.05), transparent);
+            border-radius: 9999px;
+            padding: 1px;
+        }
+
+        .gradient-border-inner {
+            background: #0a0a0a;
+            border-radius: 9999px;
+        }
+
+        .glass {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            background: linear-gradient(rgba(255, 255, 255, 0.03), transparent);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: rgba(0, 0, 0, 0.5) 0px 25px 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 1rem;
+            margin: 0px -50px;
+            backdrop-filter: blur(10px);
+        }
+
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "SoftwareApplication",
+      "name": "Remindly",
+      "description": "Discord reminder bot with scheduling, recurring reminders, polls, and timezone support",
+      "url": "https://remindly.gg",
+      "applicationCategory": "Utility",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "name": "Free Plan"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Remindly",
+        "url": "https://remindly.gg"
+      }
+    }
+    </script>
+</head>
+<body class="text-neutral-50 antialiased selection:bg-indigo-500/30 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-6 inset-x-0 z-50 px-4 flex justify-center w-full pointer-events-none">
+        <div class="glass-panel pointer-events-auto flex items-center justify-between h-14 px-4 sm:px-6 rounded-full w-full max-w-5xl shadow-2xl shadow-black/50">
+            <a href="#" class="font-medium tracking-tighter text-lg text-neutral-100 flex items-center gap-2">
+                Remindly
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm text-neutral-400">
+                <a href="#features" class="hover:text-neutral-50 transition-colors">Features</a>
+                <a href="#workflow" class="hover:text-neutral-50 transition-colors">How it Works</a>
+                <a href="#usecases" class="hover:text-neutral-50 transition-colors">Use Cases</a>
+                <a href="#commands" class="hover:text-neutral-50 transition-colors">Commands</a>
+                <a href="#commands" class="hover:text-neutral-50 transition-colors">Commands</a>
+                <a href="#reviews" class="hover:text-neutral-50 transition-colors">Use Cases</a>
+                <a href="#faq" class="hover:text-neutral-50 transition-colors">FAQ</a>
+                <a href="https://docs.remindly.gg" target="_blank" class="hover:text-neutral-50 transition-colors">API Docs</a>
+            </div>
+            <a href="https://discord.com/oauth2/authorize?client_id=1487403868831617024&permissions=414464723008&scope=bot%20applications.commands" target="_blank" class="h-8 px-4 rounded-full bg-neutral-100 text-neutral-950 flex items-center justify-center text-xs font-medium hover:bg-white transition-colors">
+                Add to Discord
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden pt-32 sm:pt-40 lg:pt-48 pb-20 sm:pb-32 border-b border-neutral-900">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.08),transparent_40%),radial-gradient(circle_at_bottom_left,rgba(99,102,241,0.05),transparent_40%)] pointer-events-none"></div>
+        
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid gap-12 lg:gap-16 lg:grid-cols-12 items-center">
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="flex items-center gap-3">
+                        <div class="gradient-border">
+                            <div class="gradient-border-inner px-4 py-2">
+                                <span class="text-xs font-medium tracking-wider text-blue-300 uppercase flex items-center gap-2">
+                                    <span class="relative flex h-2 w-2">
+                                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                                      <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                                    </span>
+                                    v2.0 Released
+                                </span>
+                            </div>
+                        </div>
+                        <div class="h-px bg-gradient-to-r from-blue-500/30 to-transparent flex-1"></div>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.05] tracking-tighter text-white max-w-3xl">
+                        Schedule reminders, recurring messages, and polls for your
+                        <span class="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">server</span>
+                    </h1>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="https://discord.com/oauth2/authorize?client_id=1487403868831617024&permissions=414464723008&scope=bot%20applications.commands" target="_blank" class="inline-flex items-center justify-center gap-2 bg-neutral-100 text-neutral-950 px-6 py-3.5 rounded-full font-medium text-sm hover:bg-white transition-colors">
+                            <span>Add to Discord</span>
+                            <iconify-icon icon="solar:arrow-right-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                        </a>
+                        <a href="#commands" class="inline-flex items-center justify-center gap-2 border border-neutral-800 text-neutral-300 px-6 py-3.5 rounded-full font-medium text-sm hover:border-neutral-700 hover:bg-neutral-900 transition-colors">
+                            <iconify-icon icon="solar:document-text-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                            <span>View Documentation</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-5 relative">
+                    <div class="glass-panel rounded-2xl p-6 sm:p-8 hover:bg-white/[0.02] transition-colors border border-neutral-800/50">
+                        <p class="text-neutral-400 leading-relaxed text-sm mb-6">
+                            Keep your community organized without the manual work. Automate reminders, recurring updates, and quick polls for your Discord server with timezone-aware scheduling.
+                        </p>
+                        
+                        <!-- Mock Discord Message -->
+                        <div class="p-4 rounded-xl bg-[#1e1f22] border border-[#2b2d31] space-y-3 shadow-xl">
+                             <div class="flex gap-4">
+                                 <div class="h-10 w-10 shrink-0 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 border border-blue-500/30">
+                                     <iconify-icon icon="solar:bell-bing-linear" stroke-width="1.5" class="text-xl"></iconify-icon>
+                                 </div>
+                                 <div class="flex-1">
+                                     <div class="flex items-baseline gap-2 mb-1">
+                                        <span class="text-sm font-medium text-neutral-200 tracking-tight">Remindly</span>
+                                        <span class="text-[0.6rem] font-medium bg-[#5865F2] text-white px-1 py-0.5 rounded flex items-center gap-1"><iconify-icon icon="solar:check-circle-linear"></iconify-icon> BOT</span>
+                                        <span class="text-xs text-[#949ba4]">Today at 10:00 AM</span>
+                                     </div>
+                                     <p class="text-sm text-[#dbdee1] leading-relaxed">
+                                        Hey <span class="bg-[#3b425b] text-[#c9cdfb] px-1 rounded cursor-pointer hover:bg-[#5865f2] hover:text-white transition-colors">@Community Team</span>, the weekly sync starts in 15 minutes! Please update your task statuses beforehand. 🎙️
+                                     </p>
+                                 </div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Dashboard Section -->
+    <section class="border-b border-neutral-900 bg-[#050505] py-12 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.03),transparent_100%)] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <p class="text-center text-xs text-neutral-500 uppercase tracking-widest mb-8">Built for Discord communities, study groups, and remote teams</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-neutral-800">
+                <div class="flex flex-col items-center justify-center pt-8 md:pt-0">
+                    <div class="text-3xl font-medium tracking-tighter text-neutral-100 mb-2">Flexible</div>
+                    <div class="text-sm text-neutral-400 flex items-center gap-2">
+                        <iconify-icon icon="solar:server-linear" stroke-width="1.5"></iconify-icon>
+                        Works for reminders in any server size
+                    </div>
+                </div>
+                <div class="flex flex-col items-center justify-center pt-8 md:pt-0">
+                    <div class="text-3xl font-medium tracking-tighter text-neutral-100 mb-2">Multiple</div>
+                    <div class="text-sm text-neutral-400 flex items-center gap-2">
+                        <iconify-icon icon="solar:history-linear" stroke-width="1.5"></iconify-icon>
+                        Time formats, recurring intervals, and poll modes
+                    </div>
+                </div>
+                <div class="flex flex-col items-center justify-center pt-8 md:pt-0">
+                    <div class="text-3xl font-medium tracking-tighter text-neutral-100 mb-2">UTC + Local</div>
+                    <div class="text-sm text-neutral-400 flex items-center gap-2">
+                        <span class="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]"></span>
+                        Timezone-aware scheduling for your reminders
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="relative border-b border-neutral-900 bg-[#0a0a0a]">
+        <div class="relative max-w-[1380px] mx-auto grid lg:grid-cols-[0.34fr_1fr]">
+            <div class="border-b lg:border-b-0 lg:border-r border-neutral-900 px-6 sm:px-8 lg:px-10 py-16 lg:py-24">
+                <div class="lg:sticky lg:top-32">
+                    <div class="inline-flex items-center gap-3 text-xs uppercase text-neutral-500 tracking-widest mb-6">
+                        <span class="inline-block h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+                        Capabilities
+                    </div>
+                    <p class="max-w-[14rem] text-sm leading-relaxed text-neutral-400 font-light">
+                        A practical reminder and poll system designed for communities, study groups, moderators, and remote teams.
+                    </p>
+                </div>
+            </div>
+
+            <div class="px-6 sm:px-8 lg:px-14 py-16 lg:py-24">
+                <div class="max-w-4xl">
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tighter text-neutral-100 leading-[1.15]">
+                        Never miss a reminder. Keep your <span class="text-blue-400">community on schedule</span> with recurring reminders, polls, and timezone-aware delivery.
+                    </h2>
+
+                    <div class="mt-16 grid md:grid-cols-2 gap-10 lg:gap-14 items-start pt-10 border-t border-neutral-900">
+                        <div>
+                            <div class="h-10 w-10 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300 mb-5">
+                                <iconify-icon icon="solar:global-linear" class="text-xl" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <h3 class="text-base font-medium text-neutral-200 mb-2 tracking-tight">Timezone Intelligence</h3>
+                            <p class="text-sm text-neutral-400 leading-relaxed">
+                                Schedule messages relative to any global timezone. The bot inherently handles DST changes and complex regional offsets without manual recalibration.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <div class="h-10 w-10 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300 mb-5">
+                                <iconify-icon icon="solar:pen-new-square-linear" class="text-xl" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <h3 class="text-base font-medium text-neutral-200 mb-2 tracking-tight">Rich Formatting &amp; Embeds</h3>
+                            <p class="text-sm text-neutral-400 leading-relaxed">
+                                Send reminder content clearly in Discord with message text, channel targeting, and announcement-style delivery.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="h-10 w-10 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300 mb-5">
+                                <iconify-icon icon="solar:calendar-date-linear" class="text-xl" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <h3 class="text-base font-medium text-neutral-200 mb-2 tracking-tight">Advanced Scheduling Engine</h3>
+                            <p class="text-sm text-neutral-400 leading-relaxed">
+                                From quick formats like "30m" or "2h" to recurring intervals and future timestamps, Remindly keeps scheduling simple.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="h-10 w-10 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300 mb-5">
+                                <iconify-icon icon="solar:shield-keyhole-linear" class="text-xl" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <h3 class="text-base font-medium text-neutral-200 mb-2 tracking-tight">Role-Based Permissions</h3>
+                            <p class="text-sm text-neutral-400 leading-relaxed">
+                                Keep reminder workflows organized with per-user reminders, channel targeting, and cleaner scheduling across your server.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology / Workflow Section -->
+    <section id="workflow" class="relative border-b border-neutral-900 bg-[#050505] py-24">
+        <div class="max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-14">
+            <div class="mb-16 text-center max-w-2xl mx-auto">
+                <p class="text-xs uppercase text-neutral-500 tracking-widest mb-4">Detailed Process</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tighter text-neutral-100">Set it and forget it in three simple steps.</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="glass-panel p-8 rounded-2xl relative overflow-hidden group hover:border-neutral-700 transition-colors">
+                    <div class="absolute -top-4 -right-4 p-6 text-8xl font-medium text-neutral-900 transition-colors pointer-events-none tracking-tighter">1</div>
+                    <div class="h-12 w-12 rounded-full border border-neutral-800 bg-neutral-900 flex items-center justify-center text-neutral-300 mb-8 relative z-10">
+                        <iconify-icon icon="solar:keyboard-linear" class="text-2xl" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-medium text-neutral-200 mb-3 tracking-tight relative z-10">Invoke Command</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed relative z-10">
+                        Start with a slash command like <code class="bg-neutral-900 border border-neutral-800 text-blue-300 px-1.5 py-0.5 rounded text-xs font-mono">/remind</code> or <code class="bg-neutral-900 border border-neutral-800 text-blue-300 px-1.5 py-0.5 rounded text-xs font-mono">/vote</code> directly inside Discord.
+                    </p>
+                </div>
+                
+                <div class="glass-panel p-8 rounded-2xl relative overflow-hidden group hover:border-neutral-700 transition-colors">
+                    <div class="absolute -top-4 -right-4 p-6 text-8xl font-medium text-neutral-900 transition-colors pointer-events-none tracking-tighter">2</div>
+                    <div class="h-12 w-12 rounded-full border border-neutral-800 bg-neutral-900 flex items-center justify-center text-neutral-300 mb-8 relative z-10">
+                        <iconify-icon icon="solar:tuning-square-2-linear" class="text-2xl" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-medium text-neutral-200 mb-3 tracking-tight relative z-10">Configure Delivery</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed relative z-10">
+                        Choose the reminder time, timezone, target channel, recurrence, or poll options using straightforward slash command inputs.
+                    </p>
+                </div>
+                
+                <div class="glass-panel p-8 rounded-2xl relative overflow-hidden group hover:border-neutral-700 transition-colors">
+                    <div class="absolute -top-4 -right-4 p-6 text-8xl font-medium text-neutral-900 transition-colors pointer-events-none tracking-tighter">3</div>
+                    <div class="h-12 w-12 rounded-full border border-neutral-800 bg-neutral-900 flex items-center justify-center text-neutral-300 mb-8 relative z-10">
+                        <iconify-icon icon="solar:plain-2-linear" class="text-2xl" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-medium text-neutral-200 mb-3 tracking-tight relative z-10">Automated Execution</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed relative z-10">
+                        Remindly stores the schedule, sends the reminder when it is due, and lets members vote through interactive poll buttons.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section id="usecases" class="relative border-b border-neutral-900 bg-gradient-to-b from-[#0a0a0a] to-[#050505] py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 text-center max-w-2xl mx-auto">
+                <p class="text-xs uppercase text-neutral-500 tracking-widest mb-4">Perfect For</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tighter text-neutral-100">Built for Modern Communities</h2>
+                <p class="text-neutral-400 text-lg mt-4">From gaming guilds to study communities and remote teams, Remindly keeps recurring tasks visible.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Community Management -->
+                <div class="glass-panel p-8 rounded-2xl hover:border-neutral-700 transition-all group cursor-pointer">
+                    <div class="h-14 w-14 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:people-nearby-linear" class="text-2xl" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium text-neutral-100 mb-3">Community Management</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-4">Keep members informed about sessions, deadlines, events, and recurring updates without manual follow-up.</p>
+                    <ul class="text-xs text-neutral-500 space-y-2">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 bg-blue-400 rounded-full"></span>
+                            Event notifications
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 bg-blue-400 rounded-full"></span>
+                            Member updates
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 bg-blue-400 rounded-full"></span>
+                            Contest results
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Event Scheduling -->
+                <div class="glass-panel p-8 rounded-2xl hover:border-neutral-700 transition-all group cursor-pointer">
+                    <div class="h-14 w-14 rounded-xl bg-gradient-to-br from-indigo-500/20 to-indigo-600/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-6 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:calendar-linear" class="text-2xl" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium text-neutral-100 mb-3">Event Management</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-4">Never miss tournaments, workshops, classes, or team meetings with scheduled reminders and calendar-style visibility.</p>
+                    <ul class="text-xs text-neutral-500 space-y-2">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 bg-indigo-400 rounded-full"></span>
+                            Tournament reminders
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 bg-indigo-400 rounded-full"></span>
+                            Workshop schedules
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 bg-indigo-400 rounded-full"></span>
+                            Meeting alerts
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Server Operations -->
+                <div class="glass-panel p-8 rounded-2xl hover:border-neutral-700 transition-all group cursor-pointer">
+                    <div class="h-14 w-14 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:servers-linear" class="text-2xl" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium text-neutral-100 mb-3">Server Operations</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-4">Run quick decisions and server coordination with built-in polls, vote results, and end-poll controls.</p>
+                    <ul class="text-xs text-neutral-500 space-y-2">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 bg-cyan-400 rounded-full"></span>
+                            Maintenance windows
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 bg-cyan-400 rounded-full"></span>
+                            Status updates
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 bg-cyan-400 rounded-full"></span>
+                            Security alerts
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Glassmorphic Client Testimonials Section -->
+    <section id="reviews" class="py-24 relative overflow-hidden bg-[#050505] border-b border-neutral-900">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="mb-16 text-center relative z-10">
+            <p class="text-xs uppercase text-neutral-500 tracking-widest mb-3 font-geist">
+                Example Use Cases
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-geist tracking-tighter font-medium text-neutral-100">
+                Designed for practical Discord workflows
+            </h2>
+        </div>
+
+        <div class="relative flex items-center justify-center py-12 sm:py-20 z-10" style="min-height: 450px;">
+            <div class="container max-w-full" style="position: relative; display: flex; justify-content: center; align-items: center; height: 100%;">
+                
+                <div class="glass" style="transform: rotate(-8deg); z-index: 1;">
+                    <div class="absolute inset-4 rounded-xl bg-[#0f0f0f] text-neutral-100 shadow-2xl ring-1 ring-neutral-800 overflow-hidden flex flex-col">
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-neutral-900 ring-1 ring-neutral-800 mb-4">
+                                <iconify-icon icon="solar:chat-square-like-linear" stroke-width="1.5" class="h-4 w-4 text-neutral-400"></iconify-icon>
+                            </div>
+                            <p class="text-sm leading-relaxed text-neutral-300 mb-4 font-geist flex-1">
+                                "Use reminders for recurring events, deadlines, or weekly community posts without depending on manual follow-up."
+                            </p>
+                            <div class="pt-3 border-t border-neutral-800 flex items-center justify-between mt-auto">
+                                <div class="flex items-center gap-2">
+                                    <div class="h-6 w-6 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-medium text-neutral-400">S</div>
+                                    <div>
+                                        <div class="text-xs font-medium text-neutral-200 font-geist tracking-tight">Recurring reminders</div>
+                                        <div class="text-xs text-neutral-500 font-geist tracking-tight">Daily, weekly, and flexible reminder timing</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <iconify-icon icon="solar:star-bold" class="text-blue-400 text-xs"></iconify-icon>
+                                    <span class="text-xs font-medium font-geist text-neutral-300">Feature</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass" style="transform: rotate(-2deg); z-index: 3;">
+                    <div class="absolute inset-4 rounded-xl bg-[#141414]/95 backdrop-blur-md text-neutral-100 shadow-2xl ring-1 ring-neutral-700 overflow-hidden flex flex-col">
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-neutral-900 ring-1 ring-neutral-800 mb-4">
+                                <iconify-icon icon="solar:chat-square-like-linear" stroke-width="1.5" class="h-4 w-4 text-neutral-400"></iconify-icon>
+                            </div>
+                            <p class="text-sm leading-relaxed text-neutral-200 mb-4 font-geist flex-1">
+                                "Set one timezone, use simple time formats, and schedule reminders that make sense for the people in your Discord server."
+                            </p>
+                            <div class="pt-3 border-t border-neutral-800 flex items-center justify-between mt-auto">
+                                <div class="flex items-center gap-2">
+                                    <div class="h-6 w-6 rounded-full bg-blue-500/20 flex items-center justify-center text-xs font-medium text-blue-400">D</div>
+                                    <div>
+                                        <div class="text-xs font-medium text-neutral-200 font-geist tracking-tight">Timezone support</div>
+                                        <div class="text-xs text-neutral-500 font-geist tracking-tight">Store reminders with the timezone your members use</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <iconify-icon icon="solar:star-bold" class="text-blue-400 text-xs"></iconify-icon>
+                                    <span class="text-xs font-medium font-geist text-neutral-300">Feature</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass" style="transform: rotate(4deg); z-index: 2;">
+                    <div class="absolute inset-4 rounded-xl bg-[#0f0f0f] text-neutral-100 shadow-2xl ring-1 ring-neutral-800 overflow-hidden flex flex-col">
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-neutral-900 ring-1 ring-neutral-800 mb-4">
+                                <iconify-icon icon="solar:chat-square-like-linear" stroke-width="1.5" class="h-4 w-4 text-neutral-400"></iconify-icon>
+                            </div>
+                            <p class="text-sm leading-relaxed text-neutral-300 mb-4 font-geist flex-1">
+                                "Create polls with single or multiple choice options, view live results, and end them when a decision has been made."
+                            </p>
+                            <div class="pt-3 border-t border-neutral-800 flex items-center justify-between mt-auto">
+                                <div class="flex items-center gap-2">
+                                    <div class="h-6 w-6 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-medium text-neutral-400">M</div>
+                                    <div>
+                                        <div class="text-xs font-medium text-neutral-200 font-geist tracking-tight">Polls and voting</div>
+                                        <div class="text-xs text-neutral-500 font-geist tracking-tight">Interactive vote buttons with live results</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <iconify-icon icon="solar:star-bold" class="text-blue-400 text-xs"></iconify-icon>
+                                    <span class="text-xs font-medium font-geist text-neutral-300">Feature</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 border-b border-neutral-900 bg-[#0a0a0a]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-medium tracking-tighter text-neutral-100">Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="space-y-4">
+                <details class="group rounded-xl border border-neutral-800 bg-[#0f0f0f] p-6 [&amp;_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-neutral-200">
+                        <h3 class="text-base font-medium tracking-tight">How does the bot handle Daylight Savings Time?</h3>
+                        <span class="relative h-5 w-5 shrink-0">
+                            <iconify-icon icon="solar:alt-arrow-down-linear" class="absolute inset-0 transition duration-300 group-open:-rotate-180 text-neutral-500"></iconify-icon>
+                        </span>
+                    </summary>
+                    <p class="mt-4 text-sm leading-relaxed text-neutral-400">
+                        Remindly stores your selected timezone for future reminders. You can set it with <code class="bg-neutral-900 text-xs px-1 py-0.5 rounded">/settimezone</code> and then schedule reminders using local times.
+                    </p>
+                </details>
+
+                <details class="group rounded-xl border border-neutral-800 bg-[#0f0f0f] p-6 [&amp;_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-neutral-200">
+                        <h3 class="text-base font-medium tracking-tight">Can I restrict who can create reminders?</h3>
+                        <span class="relative h-5 w-5 shrink-0">
+                            <iconify-icon icon="solar:alt-arrow-down-linear" class="absolute inset-0 transition duration-300 group-open:-rotate-180 text-neutral-500"></iconify-icon>
+                        </span>
+                    </summary>
+                    <p class="mt-4 text-sm leading-relaxed text-neutral-400">
+                        Reminders are created by the user who runs the command, and you can control access using Discord's normal slash command permissions for your server.
+                    </p>
+                </details>
+
+                <details class="group rounded-xl border border-neutral-800 bg-[#0f0f0f] p-6 [&amp;_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-neutral-200">
+                        <h3 class="text-base font-medium tracking-tight">What happens if the bot goes offline?</h3>
+                        <span class="relative h-5 w-5 shrink-0">
+                            <iconify-icon icon="solar:alt-arrow-down-linear" class="absolute inset-0 transition duration-300 group-open:-rotate-180 text-neutral-500"></iconify-icon>
+                        </span>
+                    </summary>
+                    <p class="mt-4 text-sm leading-relaxed text-neutral-400">
+                        Reminders and polls are stored in the bot database, so scheduled items are not lost just because the process restarts.
+                    </p>
+                </details>
+
+                <details class="group rounded-xl border border-neutral-800 bg-[#0f0f0f] p-6 [&amp;_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-neutral-200">
+                        <h3 class="text-base font-medium tracking-tight">Do I need to host the bot myself?</h3>
+                        <span class="relative h-5 w-5 shrink-0">
+                            <iconify-icon icon="solar:alt-arrow-down-linear" class="absolute inset-0 transition duration-300 group-open:-rotate-180 text-neutral-500"></iconify-icon>
+                        </span>
+                    </summary>
+                    <p class="mt-4 text-sm leading-relaxed text-neutral-400">
+                        If you are using this hosted version, you only need to invite the bot. If you are running the code yourself, you can host it with your own Discord token and database path.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commands Documentation Section -->
+    <section id="commands" class="py-24 bg-gradient-to-b from-[#0a0a0a] to-[#050505] border-b border-neutral-900">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <p class="text-xs uppercase text-neutral-500 tracking-widest mb-4">All Commands</p>
+                <h2 class="text-3xl sm:text-4xl font-medium tracking-tighter text-neutral-100 mb-3">Command Reference</h2>
+                <p class="text-neutral-400">Complete list of available slash commands</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap gap-3 mb-8">
+                <button class="cmd-filter active px-4 py-2 rounded-lg glass-panel text-sm font-medium text-blue-400 border-blue-500/30 transition-all" data-filter="all">
+                    All Commands
+                </button>
+                <button class="cmd-filter px-4 py-2 rounded-lg glass-panel text-sm font-medium text-neutral-400 hover:text-neutral-200 transition-all" data-filter="reminders">
+                    <iconify-icon icon="solar:bell-bing-linear" class="mr-1.5" stroke-width="1.5"></iconify-icon>
+                    Reminders
+                </button>
+                <button class="cmd-filter px-4 py-2 rounded-lg glass-panel text-sm font-medium text-neutral-400 hover:text-neutral-200 transition-all" data-filter="polls">
+                    <iconify-icon icon="solar:graph-linear" class="mr-1.5" stroke-width="1.5"></iconify-icon>
+                    Polls
+                </button>
+                <button class="cmd-filter px-4 py-2 rounded-lg glass-panel text-sm font-medium text-neutral-400 hover:text-neutral-200 transition-all" data-filter="settings">
+                    <iconify-icon icon="solar:settings-linear" class="mr-1.5" stroke-width="1.5"></iconify-icon>
+                    Settings
+                </button>
+            </div>
+
+            <!-- Commands List - Accordion Style -->
+            <div class="space-y-3" id="commands-list">
+                <!-- /remind -->
+                <details class="group cmd-item glass-panel rounded-xl overflow-hidden" data-category="reminders">
+                    <summary class="px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                                <iconify-icon icon="solar:bell-bing-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <div>
+                                <code class="text-blue-400 font-mono">/remind</code>
+                                <p class="text-xs text-neutral-500 mt-0.5">Schedule a new reminder</p>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-neutral-500 transition-transform group-open:rotate-180"></iconify-icon>
+                    </summary>
+                    <div class="px-6 pb-5 pt-2 border-t border-neutral-800/50 ml-14">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="text-neutral-500">Usage</span>
+                                <code class="block mt-1 text-neutral-300 bg-neutral-900 px-3 py-2 rounded-lg text-xs">/remind &lt;time&gt; &lt;message&gt; [recurring] [channel]</code>
+                            </div>
+                            <div>
+                                <span class="text-neutral-500">Time formats</span>
+                                <div class="flex flex-wrap gap-2 mt-1">
+                                    <code class="text-neutral-400 bg-neutral-900 px-2 py-1 rounded text-xs">1h</code>
+                                    <code class="text-neutral-400 bg-neutral-900 px-2 py-1 rounded text-xs">30m</code>
+                                    <code class="text-neutral-400 bg-neutral-900 px-2 py-1 rounded text-xs">tomorrow 9am</code>
+                                    <code class="text-neutral-400 bg-neutral-900 px-2 py-1 rounded text-xs">2026-04-15 14:30</code>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-neutral-500">Example</span>
+                                <code class="block mt-1 text-neutral-300 bg-neutral-900 px-3 py-2 rounded-lg text-xs">/remind 2h Check server status</code>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- /reminders -->
+                <details class="group cmd-item glass-panel rounded-xl overflow-hidden" data-category="reminders">
+                    <summary class="px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                                <iconify-icon icon="solar:checklist-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <div>
+                                <code class="text-blue-400 font-mono">/reminders</code>
+                                <p class="text-xs text-neutral-500 mt-0.5">List all your active reminders</p>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-neutral-500 transition-transform group-open:rotate-180"></iconify-icon>
+                    </summary>
+                    <div class="px-6 pb-5 pt-2 border-t border-neutral-800/50 ml-14">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="text-neutral-500">Usage</span>
+                                <code class="block mt-1 text-neutral-300 bg-neutral-900 px-3 py-2 rounded-lg text-xs">/reminders [show_all]</code>
+                            </div>
+                            <p class="text-neutral-400">Shows all your scheduled reminders with ID, time, message, and channel.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- /calendar -->
+                <details class="group cmd-item glass-panel rounded-xl overflow-hidden" data-category="reminders">
+                    <summary class="px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                                <iconify-icon icon="solar:calendar-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <div>
+                                <code class="text-blue-400 font-mono">/calendar</code>
+                                <p class="text-xs text-neutral-500 mt-0.5">View reminders in calendar format</p>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-neutral-500 transition-transform group-open:rotate-180"></iconify-icon>
+                    </summary>
+                    <div class="px-6 pb-5 pt-2 border-t border-neutral-800/50 ml-14">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="text-neutral-500">Usage</span>
+                                <code class="block mt-1 text-neutral-300 bg-neutral-900 px-3 py-2 rounded-lg text-xs">/calendar [filter]</code>
+                            </div>
+                            <div>
+                                <span class="text-neutral-500">Filter options</span>
+                                <div class="flex flex-wrap gap-2 mt-1">
+                                    <code class="text-neutral-400 bg-neutral-900 px-2 py-1 rounded text-xs">today</code>
+                                    <code class="text-neutral-400 bg-neutral-900 px-2 py-1 rounded text-xs">week</code>
+                                    <code class="text-neutral-400 bg-neutral-900 px-2 py-1 rounded text-xs">month</code>
+                                    <code class="text-neutral-400 bg-neutral-900 px-2 py-1 rounded text-xs">all</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- /deletereminder -->
+                <details class="group cmd-item glass-panel rounded-xl overflow-hidden" data-category="reminders">
+                    <summary class="px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                                <iconify-icon icon="solar:trash-bin-2-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <div>
+                                <code class="text-blue-400 font-mono">/deletereminder</code>
+                                <p class="text-xs text-neutral-500 mt-0.5">Delete a scheduled reminder</p>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-neutral-500 transition-transform group-open:rotate-180"></iconify-icon>
+                    </summary>
+                    <div class="px-6 pb-5 pt-2 border-t border-neutral-800/50 ml-14">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="text-neutral-500">Usage</span>
+                                <code class="block mt-1 text-neutral-300 bg-neutral-900 px-3 py-2 rounded-lg text-xs">/deletereminder &lt;reminder_id&gt;</code>
+                            </div>
+                            <p class="text-neutral-400">Get reminder ID from <code class="text-blue-400">/reminders</code> command.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- /vote -->
+                <details class="group cmd-item glass-panel rounded-xl overflow-hidden" data-category="polls">
+                    <summary class="px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                                <iconify-icon icon="solar:graph-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <div>
+                                <code class="text-indigo-400 font-mono">/vote</code>
+                                <p class="text-xs text-neutral-500 mt-0.5">Create a poll with single or multiple choice</p>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-neutral-500 transition-transform group-open:rotate-180"></iconify-icon>
+                    </summary>
+                    <div class="px-6 pb-5 pt-2 border-t border-neutral-800/50 ml-14">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="text-neutral-500">Usage</span>
+                                <code class="block mt-1 text-neutral-300 bg-neutral-900 px-3 py-2 rounded-lg text-xs">/vote &lt;question&gt; &lt;option1&gt; &lt;option2&gt; [option3-5] [vote_type] [anonymous]</code>
+                            </div>
+                            <div>
+                                <span class="text-neutral-500">Options</span>
+                                <ul class="mt-1 text-neutral-400 space-y-1">
+                                    <li>• Single choice (radio button)</li>
+                                    <li>• Multiple choice (checkbox)</li>
+                                    <li>• Anonymous voting</li>
+                                    <li>• Up to 5 options per poll</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- /polls -->
+                <details class="group cmd-item glass-panel rounded-xl overflow-hidden" data-category="polls">
+                    <summary class="px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                                <iconify-icon icon="solar:list-check-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <div>
+                                <code class="text-indigo-400 font-mono">/polls</code>
+                                <p class="text-xs text-neutral-500 mt-0.5">View all active polls in the server</p>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-neutral-500 transition-transform group-open:rotate-180"></iconify-icon>
+                    </summary>
+                    <div class="px-6 pb-5 pt-2 border-t border-neutral-800/50 ml-14">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="text-neutral-500">Usage</span>
+                                <code class="block mt-1 text-neutral-300 bg-neutral-900 px-3 py-2 rounded-lg text-xs">/polls</code>
+                            </div>
+                            <p class="text-neutral-400">Shows all active polls with Poll ID, creator, vote count, and type.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- /endvote -->
+                <details class="group cmd-item glass-panel rounded-xl overflow-hidden" data-category="polls">
+                    <summary class="px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                                <iconify-icon icon="solar:stop-circle-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <div>
+                                <code class="text-indigo-400 font-mono">/endvote</code>
+                                <p class="text-xs text-neutral-500 mt-0.5">End a poll and show final results</p>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-neutral-500 transition-transform group-open:rotate-180"></iconify-icon>
+                    </summary>
+                    <div class="px-6 pb-5 pt-2 border-t border-neutral-800/50 ml-14">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="text-neutral-500">Usage</span>
+                                <code class="block mt-1 text-neutral-300 bg-neutral-900 px-3 py-2 rounded-lg text-xs">/endvote &lt;poll_id&gt;</code>
+                            </div>
+                            <p class="text-neutral-400">Only poll creator can end it. Has autocomplete for poll IDs.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- /pollresults -->
+                <details class="group cmd-item glass-panel rounded-xl overflow-hidden" data-category="polls">
+                    <summary class="px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                                <iconify-icon icon="solar:chart-2-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <div>
+                                <code class="text-indigo-400 font-mono">/pollresults</code>
+                                <p class="text-xs text-neutral-500 mt-0.5">View current results of a poll</p>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-neutral-500 transition-transform group-open:rotate-180"></iconify-icon>
+                    </summary>
+                    <div class="px-6 pb-5 pt-2 border-t border-neutral-800/50 ml-14">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="text-neutral-500">Usage</span>
+                                <code class="block mt-1 text-neutral-300 bg-neutral-900 px-3 py-2 rounded-lg text-xs">/pollresults &lt;poll_id&gt;</code>
+                            </div>
+                            <p class="text-neutral-400">Shows live results with voter names (if not anonymous).</p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- /settimezone -->
+                <details class="group cmd-item glass-panel rounded-xl overflow-hidden" data-category="settings">
+                    <summary class="px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                                <iconify-icon icon="solar:global-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <div>
+                                <code class="text-cyan-400 font-mono">/settimezone</code>
+                                <p class="text-xs text-neutral-500 mt-0.5">Set your timezone for reminders</p>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-neutral-500 transition-transform group-open:rotate-180"></iconify-icon>
+                    </summary>
+                    <div class="px-6 pb-5 pt-2 border-t border-neutral-800/50 ml-14">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="text-neutral-500">Usage</span>
+                                <code class="block mt-1 text-neutral-300 bg-neutral-900 px-3 py-2 rounded-lg text-xs">/settimezone &lt;timezone&gt;</code>
+                            </div>
+                            <div>
+                                <span class="text-neutral-500">Examples</span>
+                                <div class="flex flex-wrap gap-2 mt-1">
+                                    <code class="text-neutral-400 bg-neutral-900 px-2 py-1 rounded text-xs">Asia/Jakarta</code>
+                                    <code class="text-neutral-400 bg-neutral-900 px-2 py-1 rounded text-xs">America/New_York</code>
+                                    <code class="text-neutral-400 bg-neutral-900 px-2 py-1 rounded text-xs">Europe/London</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- /help -->
+                <details class="group cmd-item glass-panel rounded-xl overflow-hidden" data-category="settings">
+                    <summary class="px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                                <iconify-icon icon="solar:question-circle-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                            </div>
+                            <div>
+                                <code class="text-cyan-400 font-mono">/help</code>
+                                <p class="text-xs text-neutral-500 mt-0.5">Show help and command reference</p>
+                            </div>
+                        </div>
+                        <iconify-icon icon="solar:alt-arrow-down-linear" class="text-neutral-500 transition-transform group-open:rotate-180"></iconify-icon>
+                    </summary>
+                    <div class="px-6 pb-5 pt-2 border-t border-neutral-800/50 ml-14">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="text-neutral-500">Usage</span>
+                                <code class="block mt-1 text-neutral-300 bg-neutral-900 px-3 py-2 rounded-lg text-xs">/help</code>
+                            </div>
+                            <p class="text-neutral-400">Displays quick reference for all commands in Discord.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Tips Box -->
+            <div class="mt-12 glass-panel p-6 rounded-xl border-blue-500/20">
+                <div class="flex items-start gap-4">
+                    <div class="h-10 w-10 shrink-0 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                        <iconify-icon icon="solar:lightbulb-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-neutral-100 mb-2">Pro Tips</h4>
+                        <ul class="space-y-1.5 text-sm text-neutral-400">
+                            <li>• Poll IDs appear in the footer of every poll message</li>
+                            <li>• Use <code class="bg-neutral-900 px-1.5 py-0.5 rounded text-xs text-indigo-400">/polls</code> to quickly find all active poll IDs</li>
+                            <li>• Set timezone once with <code class="bg-neutral-900 px-1.5 py-0.5 rounded text-xs text-cyan-400">/settimezone</code> for automatic conversion</li>
+                        <li>• Ended polls are automatically cleaned up after 30 days</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Command Filter Script -->
+    <script>
+        document.querySelectorAll('.cmd-filter').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active state
+                document.querySelectorAll('.cmd-filter').forEach(b => {
+                    b.classList.remove('active', 'text-blue-400', 'border-blue-500/30');
+                    b.classList.add('text-neutral-400');
+                });
+                this.classList.add('active', 'text-blue-400', 'border-blue-500/30');
+                this.classList.remove('text-neutral-400');
+
+                // Filter commands
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.cmd-item').forEach(cmd => {
+                    if (filter === 'all' || cmd.dataset.category === filter) {
+                        cmd.style.display = 'block';
+                    } else {
+                        cmd.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- Footer / CTA -->
+    <footer class="bg-[#050505] pt-24 pb-12 overflow-hidden relative">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-[800px] h-[400px] bg-blue-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Top CTA -->
+            <div class="text-center mb-24">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tighter text-neutral-100 mb-6">Ready to add Remindly to your server?</h2>
+                <p class="text-sm text-neutral-400 mb-10 max-w-xl mx-auto leading-relaxed">Use reminders, recurring schedules, timezone settings, and built-in polls in one Discord bot.</p>
+                
+                <a href="https://discord.com/oauth2/authorize?client_id=1487403868831617024&permissions=414464723008&scope=bot%20applications.commands" target="_blank" class="inline-flex items-center justify-center gap-3 bg-neutral-100 text-neutral-950 px-8 py-4 rounded-full font-medium text-sm hover:bg-white transition-all hover:scale-[1.02] shadow-[0_0_40px_rgba(255,255,255,0.1)] ring-1 ring-white/20">
+                    <span>Add Bot to Discord</span>
+                    <iconify-icon icon="solar:arrow-right-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+                </a>
+            </div>
+
+            <!-- Footer Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pt-12 border-t border-neutral-900">
+                <div class="md:col-span-4">
+                    <div class="font-medium tracking-tighter text-xl text-neutral-100 mb-4">Remindly</div>
+                    <p class="text-sm text-neutral-500 mb-6 max-w-xs">Discord reminder bot with scheduling, recurring reminders, calendar view, timezone support, and polls.</p>
+                    <a href="#" class="inline-flex items-center gap-2 text-xs font-medium text-neutral-400 hover:text-neutral-200 transition-colors bg-neutral-900 border border-neutral-800 px-3 py-1.5 rounded-full">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        All Systems Operational
+                    </a>
+                </div>
+                
+                <div class="md:col-span-2">
+                    <h4 class="text-sm font-medium text-neutral-200 mb-4 tracking-tight">Product</h4>
+                    <ul class="space-y-3 text-sm text-neutral-500">
+                        <li><a href="#features" class="hover:text-neutral-300 transition-colors">Features</a></li>
+                        <li><a href="#usecases" class="hover:text-neutral-300 transition-colors">Use Cases</a></li>
+                        <li><a href="#workflow" class="hover:text-neutral-300 transition-colors">How it Works</a></li>
+                        <li><a href="#" class="hover:text-neutral-300 transition-colors">Changelog</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="text-sm font-medium text-neutral-200 mb-4 tracking-tight">Resources</h4>
+                    <ul class="space-y-3 text-sm text-neutral-500">
+                        <li><a href="#commands" class="hover:text-neutral-300 transition-colors">Commands</a></li>
+                        <li><a href="#faq" class="hover:text-neutral-300 transition-colors">FAQ</a></li>
+                        <li><a href="#workflow" class="hover:text-neutral-300 transition-colors">Setup Guide</a></li>
+                        <li><a href="#reviews" class="hover:text-neutral-300 transition-colors">User Feedback</a></li>
+                        <li><a href="#" class="hover:text-neutral-300 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-neutral-300 transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-600 border-t border-neutral-900 pt-8">
+                <p>© 2026 Remindly. Not affiliated with Discord Inc.</p>
+                <p class="text-neutral-600">Built for reminders, scheduling, timezone support, and Discord polls.</p>
+            </div>
+        </div>
+    </footer>
+
+
+</body></html>

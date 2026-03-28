@@ -1,0 +1,8 @@
+---
+import { renderIconSvg } from "../lib/icons.js";
+
+const { name, class: className = "", strokeWidth = "1.5" } = Astro.props;
+const svg = renderIconSvg({ name, className, strokeWidth });
+---
+
+<Fragment set:html={svg} />

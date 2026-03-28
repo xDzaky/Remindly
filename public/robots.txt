@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://remindly.gg/sitemap-index.xml
